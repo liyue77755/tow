@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="../css/index04.css">
+	<link rel="stylesheet" href="../fonts/font01/iconfont.css">
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="../img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="../index.html">首页</a>
+				<a href="index02.html">募捐活动</a>
+				<a href="index03_1.html">志愿者团队</a>
+				<a href="" class="active">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= '../logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe"  onclick="window.location.href= '../zc.html'">
+				用户注册
+			</div>
+			<div class="mingZi">
+				<span id="name"></span>|<span class="tuiChu">退出</span>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="content">
+			<img src="../img/lx01.png" alt="">
+			<h2>海南省残疾人联合会简介</h2>
+			<p>海南省残疾人联合会是经省政府批准于1988年11月正式成立的、将残疾人自身代表组织、社会福利团体和事业管理机构融为一体的全省性残疾人人民团体，为中国残疾人联合会的地方组织 。海南省残疾人联合会由海南省政府领导，业务上接受中国残联的指导，具有代表、服务、管理三种职能：代表残疾人的共同利益，维护残疾人的合法权益；团结教育残疾人，为残疾人服务；履行政府委托的部分行政职能，管理和发展残疾人事业。</p>
+			<p>海南省残疾人联合会机关的主要任务是：</p>
+			<p>（一）研究制订我省残疾人发展规划及工作计划；参与残疾人事业的法规、政策的制定、修订并组织实施；协调指导全省各级残联开展业务工作。</p>
+			<p>（二）听取残疾人的意见，反映残疾人需求，维护残疾人权益，为残疾人服务。</p>
+			<p>（三）团结教育残疾人，帮助他们树立自尊、自信、自强、自立意识，做遵纪守法公民，发扬乐观进取精神，为社会主义建设贡献力量。</p>
+			<p>（四）弘扬人道主义、宣传残疾人事业，沟通政府、社会与残疾人之间的联系，营造全社会理解、尊重、关心、帮助残疾人的氛围。</p>
+			<p>（五）开展残疾人康复、教育、劳动就业、扶贫、文化、教育、科研、用品用具供应、社会服务、无障碍设施和残疾人预防工作，创造良好的环境和条件，扶助残疾人平等参与社会生活。</p>
+			<p>（六）承担省政府残疾人工作委员会的日常工作，做好综合、组织、协调和服务。</p>
+			<p>（七）负责残疾人事业募捐和资金使用管理。</p>
+			<p>（八）指导和管理各类残疾人社团组织。</p>
+			<p>（九）开展残疾人事业的国内外交流与合作。</p>
+			<p>（十）承担省委、省政府和中国残联交办的其他工作。工作者的培训计划；调查残疾人状况，管理和发放残疾人证；联络、教育、培养、表彰残疾人；指导基层和社区残疾人工作，组织志愿者助残活动；承担省残联评议委员会和残疾人专门协会的日常工作。</p>
+		</div>
+	</div>
+	<div class="container">
+		<div class="bottom clearfix">
+			<div class="left" id="mapDiv">
+				
+			</div>
+			<div class="right">
+				<h2>海南省残疾人联合会</h2>
+				<p style="margin-top: 21px" class="addre">办公地址：海口市海府路24号海汽大厦8楼 </p>
+				<p>服务电话：0898-65256298</p>
+				<p> 海南残联微信公众号：</p>
+				<p>
+					<img src="../img/lx02.png" alt="">
+				</p>
+			</div>
+		</div>
+	</div>
+	
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	 <script src="https://map.qq.com/api/js?v=2.exp&key=OB4BZ-D4W3U-B7VVO-4PJWW-6TKDJ-WPB77&callback=getDu" async defer></script>
+
+	<script type="text/javascript">
+		// 位置名称（用于标记和信息窗口）
+        const placeName = "海汽大厦";
+        // 详细地址（用于信息窗口展示）
+        const address = "海南省海口市美兰区海府路24号";
+		 function initMap(lat,lng) {
+            // 2.1 解析经纬度：把"经度,纬度"字符串拆分成数字
+            // split(',')：按逗号分割字符串，得到数组 ["经度", "纬度"]
+            // map(Number)：把数组中的字符串转换为数字类型
+            // const [lng, lat] = position.split(',').map(Number);
+             // var lng = 110.354393;
+             // var lat = 20.030171;
+            // 2.2 创建地图实例
+            // new qq.maps.Map(容器, 配置)：初始化地图
+            // 容器：通过id获取页面上的mapDiv元素
+            // 配置：center（中心点坐标）、zoom（缩放级别，1-19，数字越大越清晰）
+            const map = new qq.maps.Map(document.getElementById("mapDiv"), {
+                center: new qq.maps.LatLng(lat, lng), // 中心点：纬度在前，经度在后
+                zoom: 16 // 缩放级别：16级适合显示街道级细节
+            });
+
+            // 2.3 在地图上添加标记点 
+            // new qq.maps.Marker(配置)：创建标记
+            // 配置：position（标记位置）、map（要添加到的地图）、title（鼠标悬停时显示的文字）
+            const marker = new qq.maps.Marker({
+                position: new qq.maps.LatLng(lat, lng), // 标记位置和地图中心点一致
+                map: map, // 把标记添加到上面创建的map实例
+                title: placeName // 鼠标放在标记上时显示"海汽大厦"
+            });
+
+           
+        }
+        window.onload = function () {
+			if(localStorage.token){
+				document.querySelector(".login").style.display = "none"
+				document.querySelector(".zhuCe").style.display = "none"
+				document.querySelector("#name").innerText = "您好，"+localStorage.userName
+			}else{
+				document.querySelector(".mingZi").style.display = "none"
+			}
+		}
+		var tuiChu = document.querySelector(".tuiChu");
+		tuiChu.onclick = function () {
+			console.log("退出")
+			localStorage.token = ""
+			window.location.href = "../logo.html"
+		}
+
+		// 得到经纬度
+		var lng; 
+ 		var lat;
+		getDu()
+		function getDu(){
+			var addre = document.querySelector(".addre").innerText;
+			addre = addre.substring(5)
+			console.log(addre,"jjjjjjj")
+			var xhr = new XMLHttpRequest();
+			xhr.open("get","https://restapi.amap.com/v3/geocode/geo?address="+addre+"&key=2dd62492615cb3f1e3a6efe602c4ce4d");
+			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+			xhr.send();
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					console.log(json)
+					console.log(json.geocodes[0].location.split(","))
+					lng = json.geocodes[0].location.split(",")[0]
+					lat = json.geocodes[0].location.split(",")[1]
+					initMap(lat,lng)
+				}
+			}	
+		}
+	</script>
+</body>
+</html>

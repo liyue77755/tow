@@ -1,0 +1,259 @@
+*{
+	margin:0;
+	padding: 0;
+}
+li{
+	list-style: none;
+}
+a{
+	text-decoration: none;
+}
+.clearfix::after{
+	content: "";
+	display: block;
+	clear: both;
+}
+.container{
+	width: 1170px;
+	margin: 0 auto;
+}
+.header{
+	width: 100%;
+	height: 80px;
+	line-height: 80px;
+	background-color: #f8f8f8;
+	box-shadow: 2px 0px 2px 1px rgba(0,0,0,.3);
+}
+.header .log{
+	float: left;
+	margin-top: 20px;
+	height: 50px;
+}
+.header .log img{
+	height: 50px;
+}
+.header .text{
+	float: left;
+	line-height: 80px;
+	margin-left: 135px;
+}
+.header .text a{
+	padding: 9px 15px;
+	font-size: 16px;
+	color: black;
+}
+.header .text a:hover{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .text .active{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .form{
+	float: left;
+	margin-left: 50px;
+	width: 200px;
+	height: 32px;
+	line-height: 32px;
+	padding-left: 21px;
+	border-radius: 27px;
+	border: 1px solid black;
+	position: relative;
+	margin-top: 24px;
+	/*padding-right: 32px;*/
+	background-color: #fff;
+}
+.header .form input{
+	position: absolute;
+	top: 0px;
+	height: 32px;
+	border: 0px;
+	outline: none;
+}
+.header .form span{
+	position: absolute;
+	right: 16px;
+	font-size: 21px;
+}
+.header .login,
+.header .zhuCe{
+	float: left;
+	width: 80px;
+	height: 32px;
+	line-height: 32px;
+	color: #009948;
+	border: 1px solid #009948;
+	border-radius: 22px;
+	margin-left: 15px;
+	margin-top: 24px;
+	font-size: 12px;
+	text-align: center;
+}
+.header .login{
+	margin-left: 54px;
+}
+.header .zhuCe{
+	float: right;
+}
+.header .login:hover,
+.header .zhuCe:hover{
+	background-color: #009948;
+	color: #fff;
+}
+
+/*----------------------floor---------------------------------------------*/
+.floor{
+	width: 100%;
+	height: 122px;
+	background-color: #f6f6f6;
+	text-align: center;
+	margin: 60px auto 0;
+}
+.floor p{
+	width: 434px;
+	margin: 0px auto 0;
+	padding-top: 40px;
+	font-size: 12px;
+	color: #666;
+	line-height: 30px;
+}
+/*----------------------中间----------------------------------------*/
+.container .content-left{
+	float: left;
+	width: 862px;
+}
+.container .content-right{
+	margin-left: 30px;
+	float: left;
+	width: 278px;
+	height: 500px;
+}
+.container .content-left .title{
+	color: #aaa;
+	font-size: 12px;
+	margin-top: 21px;
+}
+.content-right .top{
+	height: 45px;
+	line-height: 45px;
+	width: 100%;
+	border-bottom: 3px solid #f6f6f6;
+}
+.icon-aixin{
+	color: red;
+	margin-right: 10px;
+}
+.tuiJian h2{
+	font-size: 16px;
+}
+.tuiJian p{
+	font-size: 14px;
+	color: #aaa;
+	margin-top: 10px;
+}
+.tuiJian li{
+	margin-top: 20px;
+	border-bottom: 3px solid #f6f6f6;
+	padding-bottom: 20px;
+}
+.contentMain{
+	width: 830px;
+	height: 321px;
+	margin-top: 30px;
+}
+.contentMain .left img,
+.contentMain .left{
+	width: 384px;
+	height: 288px;
+}
+.contentMain .left{
+	float: left;
+}
+.contentMain .right{
+	float: left;
+	margin-left: 20px;
+}
+.co-orange{
+	color: red;
+	font-weight: bold;
+}
+.co-green{
+	color: #009948;
+	font-weight: bold;
+}
+.contentMain .right .fundStartTime{
+	margin-top: 20px;
+}
+.contentMain .right p{
+	margin-top: 12px;
+	font-size: 12px;
+	color: #666;
+}
+.contentMain .right .btn{
+	padding: 10px 40px;
+	background-color: #009948;
+	color: #fff;
+	width: 60px;
+	height: 20px;
+	font-size: 14px;
+	margin:30px 0;
+	border-radius: 5px;
+}
+.table>div{
+	width: 840px;
+	height: 40px;
+	border:1px solid #f1f1f1;
+}
+.table>div span{
+	float: left;
+}
+.table .first{
+	margin-top: 30px;
+}
+.table>div span:nth-child(2n+1){
+	width: 100px;
+	height: 100%;
+	background-color: #f4f4f4;
+	line-height: 40px;
+	padding-left: 20px;
+	font-size: 12px;
+	color: #333;
+
+}
+.table>div span:nth-child(2n){
+	width: 280px;
+	height: 100%;
+	background-color: #fafafa;
+	line-height: 40px;
+	padding-left: 20px;
+	font-size: 12px;
+	color: #333;
+}
+.img{
+	margin-top: 30px;
+}
+.img img{
+	float: left;
+	margin-right: 15px;
+}
+.content-left>p{
+	margin-top: 20px;
+	text-indent: 2em;
+	font-size: 12px;
+	color: #333;
+}
+.content-left>p:first-child{
+	margin-top: 30px;
+}
+.mingZi{
+	float: right;
+	font-size: 12px;
+	color: #333;
+}
+.mingZi span{
+	margin: 0 20px;
+	cursor: pointer;
+}

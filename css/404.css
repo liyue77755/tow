@@ -1,0 +1,149 @@
+*{
+	margin:0;
+	padding: 0;
+}
+li{
+	list-style: none;
+}
+a{
+	text-decoration: none;
+}
+.clearfix::after{
+	content: "";
+	display: block;
+	clear: both;
+}
+.container{
+	width: 1170px;
+	margin: 0 auto;
+}
+.header{
+	width: 100%;
+	height: 80px;
+	line-height: 80px;
+	background-color: #f8f8f8;
+	box-shadow: 2px 0px 2px 1px rgba(0,0,0,.3);
+}
+.header .log{
+	float: left;
+	margin-top: 20px;
+	height: 50px;
+}
+.header .log img{
+	height: 50px;
+}
+.header .text{
+	float: left;
+	line-height: 80px;
+	margin-left: 135px;
+}
+.header .text a{
+	padding: 9px 15px;
+	font-size: 16px;
+	color: black;
+}
+.header .text a:hover{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .text .active{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .form{
+	float: left;
+	margin-left: 50px;
+	width: 200px;
+	height: 32px;
+	line-height: 32px;
+	padding-left: 21px;
+	border-radius: 27px;
+	border: 1px solid black;
+	position: relative;
+	margin-top: 24px;
+	/*padding-right: 32px;*/
+	background-color: #fff;
+}
+.header .form input{
+	position: absolute;
+	top: 0px;
+	height: 32px;
+	border: 0px;
+	outline: none;
+}
+.header .form span{
+	position: absolute;
+	right: 16px;
+	font-size: 21px;
+}
+.header .login,
+.header .zhuCe{
+	float: left;
+	width: 80px;
+	height: 32px;
+	line-height: 32px;
+	color: #009948;
+	border: 1px solid #009948;
+	border-radius: 22px;
+	margin-left: 15px;
+	margin-top: 24px;
+	font-size: 12px;
+	text-align: center;
+}
+.header .login{
+	margin-left: 54px;
+}
+.header .zhuCe{
+	float: right;
+}
+.header .login:hover,
+.header .zhuCe:hover{
+	background-color: #009948;
+	color: #fff;
+}
+/*----------------------404---------------------------------*/
+.img{
+	width: 100%;
+	height: 404px;
+	margin: 0 auto;
+	text-align: center;
+	padding-top: 148px;
+}
+.img .btn{
+	width: 300px;
+	margin: 0 auto;
+	padding-left: 230px;
+}
+.img .btn span{
+	float: left;
+	padding: 14px 26px;
+	background-color: #009948;
+	color: #fff;
+	border-radius: 5px;
+	cursor: pointer;
+}
+.img .btn span:last-child{
+	float: left;
+	background-color: #fff;
+	border:1px solid #009948;
+	color: #009948;
+	margin-left: 30px;
+}
+/*----------------------floor---------------------------------------------*/
+.floor{
+	width: 100%;
+	height: 122px;
+	background-color: #f6f6f6;
+	text-align: center;
+	margin: 0 auto;
+}
+.floor p{
+	width: 434px;
+	margin: 0px auto 0;
+	padding-top: 40px;
+	font-size: 12px;
+	color: #666;
+	line-height: 30px;
+}

@@ -1,0 +1,161 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="css/login.css">
+	<link rel="stylesheet" href="fonts/font01/iconfont.css">
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="" class="active">首页</a>
+				<a href="view/index02.html">募捐活动</a>
+				<a href="view/index03_1.html">志愿者团队</a>
+				<a href="view/index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= 'logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe" >
+				用户注册
+			</div>
+		</div>
+	</div>
+	<div class="img">
+		<div class="container">
+			<div class="login">
+				<div class="top clearfix " id="btn">
+					<span>动态密码登录</span>
+					<span class="active1">账号密码登录</span>
+				</div>
+				<div class="deng">
+					<div class="form-group">
+						<span></span>
+						<input type="text" placeholder="账号" class="phone">
+					</div>
+					<div class="form-group">
+						<span style="background-image: url(img/login_icon02.png);"></span>
+						<input type="password" placeholder="密码" class="password">
+					</div>
+					<div class="wang">忘记登录密码?</div>
+					<div class="btnLogin">登陆</div>
+					<div class="zhu">免费注册</div>
+				</div>
+				<div class="dong" style="display: none;">
+					<div class="form-group">
+						<span></span>
+						<input type="text" placeholder="手机号" class="phone" id="phone">
+					</div>
+					<div class="form-group">
+						<span style="background-image: url(img/login_icon02.png);"></span>
+						<input type="password" placeholder="验证码" class="password" style="width: 161px" id="yan">
+						<i class="btnYan">获取验证码</i>
+					</div>
+					<div class="btnLogin">登陆</div>
+					<div class="zhu">免费注册</div>
+				</div>
+			</div>
+		</div>	
+	</div>
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	<script type="text/javascript">
+		var btnLogin = document.querySelector(".btnLogin");
+		var int1 = document.querySelector(".phone");
+		var int2 = document.querySelector(".password");
+		var btn = document.querySelector("#btn");
+		var deng = document.querySelector(".deng");
+		var dong = document.querySelector(".dong");
+		var btnYan = document.querySelector(".btnYan");
+		btnLogin.onclick = function login() {
+			if(int1.value == '' ||int2.value == ''){
+				alert("账号密码不能为空")
+			}else{
+				var xhr = new XMLHttpRequest();
+				xhr.open("post","http://joint.byesame.com/login");
+				xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+				xhr.send("userName="+int1.value+"&passWord="+int2.value);
+				xhr.onreadystatechange = function () {
+					if(xhr.readyState == 4){
+						var json = JSON.parse(xhr.responseText); 
+						console.log(json)
+						if(json.code == 200){
+							console.log(json)
+							window.location.href = "index.html"
+							localStorage.token = json.data.token
+							localStorage.userName = json.data.name
+						}else{
+							alert("用户名密码有误")
+						}
+						
+					}
+				}
+			}
+			
+		}
+		btn.onclick = function (ev) {
+			if(ev.target.innerText == "动态密码登录"){
+				dong.style.display = "block"
+				deng.style.display = "none"
+			}else if((ev.target.innerText == "账号密码登录")){
+				dong.style.display = "none"
+				deng.style.display = "block"
+			}
+			document.querySelector(".active1").className = ""
+			ev.target.className = "active1"
+		}
+		var timer = null;
+		var isCilck = true
+		btnYan.onclick = function(){
+			console.log(document.querySelector("#phone").value)
+			var shou = document.querySelector("#phone")
+			if(!shou.value == "" && isCilck == true){
+				dao()
+			}else if(shou.value == "" ){
+				alert("请输入手机号")
+			}
+			else{
+				alert("请等待验证码")
+			}
+
+		}
+		// 倒计时
+		function  dao() {
+			isCilck =false
+			var num = 60
+			timer = setInterval(function(){
+				if(num == 0){
+					clearInterval(timer)
+					btnYan.innerText = "重新获取";
+					isCilck =true
+				}else{
+					btnYan.innerText = --num;
+				}
+			},1000)
+		}
+		var zhuce = document.querySelector(".zhuCe")
+		var zhu = document.querySelectorAll(".zhu")
+		zhuce.onclick = function () {
+			console.log("注册")
+			window.location.href = "zc.html"
+		}
+		zhu.forEach(function(item,index){
+			item.onclick = function () {
+				window.location.href = "zc.html"
+			}
+		})
+		
+	</script>
+</body>
+</html>

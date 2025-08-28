@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="../css/index03_5.css">
+	<link rel="stylesheet" href="../fonts/font01/iconfont.css">
+	<link rel="stylesheet" href="../fonts/font03/iconfont.css">  
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="../img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="../index.html">首页</a>
+				<a href="index02.html">募捐活动</a>
+				<a href=""  class="active">志愿者团队</a>
+				<a href="index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= '../logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe"  onclick="window.location.href= '../zc.html'">
+				用户注册
+			</div>
+			<div class="mingZi" >
+				<span id="name"></span>|<span class="tuiChu">退出</span>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="content clearfix">
+			<div class="left">
+				<h2>志愿者团队</h2>
+				<ul class="list">
+					<li onclick="window.location.href='index03_1.html'">志愿者团队主页</li>
+					<li  onclick="window.location.href='index03_2.html'">加入的志愿者团队</li>
+					<li class="active">我的志愿者团队</li>
+					<li onclick="window.location.href='index03_9hd.html'">活动管理</li>
+				</ul>
+			</div>
+			<div class="right">
+				<div class="title">
+		 			<span class="iconfont icon-shouye"></span>
+		 			<span>首页 ></span>
+		 			<span>志愿者团队 ></span>
+		 			<span>我的志愿者团队</span>
+		 		</div>
+				<div class="bottom">
+					<div class="bo-top clearfix">
+						<h2>我的志愿者团队</h2>
+
+					</div>
+					<div id="creat" style="cursor: pointer;">+ 创建团队</div>
+					<div class="seach">
+						<label>团队编号：</label>
+						<input type="text" class="bianhaoInput">
+						<label>团队名称：</labe l>
+						<input type="text" class="nameInput">
+						<label>申请状态：</label>
+						<select name="" id="">
+							<option value="">已审核(同意)</option>
+							<option value="">已审核(拒绝)</option>
+							<option value="">待审核</option>
+						</select>
+						<button id="sele">查询</button>
+					</div>
+					<div class="table">
+						<table>
+							<thead>
+								<tr>
+									<th style="width: 203px;">团队编号/名称</th>
+									<th>创建时间</th>
+									<th>团队成员</th>
+									<th>活动总数</th>
+									<th>进行中活动</th>
+									<th>申请状态</th>
+									<th>操作</th>
+								</tr>
+								</thead>
+								<tbody class="table_box">
+									<tr class="cloneItem"  >
+										<td >
+											<p>111</p>
+											<p>小太阳助困志愿者团队</p>
+										 </td>
+										<td>2016-01-04</td>
+										<td>565</td>
+										<td>42</td>
+										<td>4</td>
+										<td style="color: #009948">已审核(同意)</td> 
+										<td style="width: 500px;">
+											<span class="c1">查看</span>
+											<span class="c2">编辑</span>
+											<span class="c3">删除</span>
+										</td> 
+									</tr>
+								</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="pagesBox"></div>
+			</div>
+			
+		</div>
+	</div>
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	<script type="text/javascript">
+
+		// 分页
+		var pagesBox = document.querySelector(".pagesBox")
+		function createPager(page, pageNmuber, mostNumber, container) {
+			container.innerHTML = "";
+			// 1.创建pager容器 并挂载pager样式
+			var divPager = document.createElement("div");
+			divPager.className = "pager";
+			function createAnchor(className, text, newPage) {
+				var a = document.createElement("a");
+				a.className = className;
+				a.innerText = text;
+				divPager.appendChild(a);
+				// 点击的时候 正常情况下都应该更新 有不正常的时候点击不会更新
+				a.onclick = function () {
+					console.log(this)
+					if(this.innerText == "..."){
+						return
+					}
+					// 分析：所谓的跳转 重新调用 createPager ，但是有几种非正常情况
+					if (newPage < 1 || newPage > pageNmuber || newPage == page){
+						return;
+					}
+					yeNow = newPage
+					createPager(newPage, pageNmuber, mostNumber, container)
+					chaFn(nameInput,newPage,10)
+				}
+			}
+			// 2.开始创建元素
+			// 创建首页和上一页
+			createAnchor("", "<<", page - 1);
+			var min = Math.floor(page - mostNumber / 2)
+			if (min < 1) {
+				min = 1
+			}
+			// 当我们知道最小值 就永远知道最大值
+			var max = min + mostNumber - 1;
+			if (max > pageNmuber) {
+				max = pageNmuber
+				min = max - mostNumber + 1
+			}
+
+			// 接下来我们只需要循环生成分页
+			for (var i = min; i <= max; i++) {
+				if (i == page) {
+					createAnchor("active", i, i);
+				} else {
+					createAnchor("", i, i);
+				}
+			}
+			if(page>pageNmuber-2){
+				createAnchor("", ">>", page + 1);
+			}else{
+				createAnchor("disabled", "...");
+				createAnchor("", pageNmuber, pageNmuber);
+				createAnchor("", ">>", page + 1);
+			}	
+			container.appendChild(divPager)
+		}
+ 		var cloneItem = document.querySelector(".cloneItem")
+		var tableBox = document.querySelector(".table_box")
+		// 删除功能
+		var yeNow = 1; //记录现在第几页
+		function del(dels){
+			dels.forEach(function(item,index){
+				item.onclick = function () {
+					console.log("cnm,")
+					console.log(item.getAttribute("data-id"))
+					var xhr = new XMLHttpRequest();
+					xhr.open("delete","http://joint.byesame.com/team");
+					xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+					xhr.setRequestHeader('token', localStorage.token);
+					xhr.send("teamId="+item.getAttribute("data-id"));
+					xhr.onreadystatechange = function () {
+						if(xhr.readyState == 4){
+							var json = JSON.parse(xhr.responseText); 
+							if(json.code == 200){
+								console.log(document.querySelectorAll(".cloneItem").length,"changdu")
+								nameInput =document.querySelector(".nameInput")
+								chaFn(nameInput,yeNow,10)
+								setTimeout(function(){
+									alert("删除成功")
+								},300)
+								if(document.querySelectorAll(".cloneItem").length == 2){
+									console.log("到哈哈哈哈哈")
+									chaFn(nameInput,--yeNow,10)
+									// createPager(yeNow-1,pages,4,pagesBox)
+								}
+							}
+						}
+					}
+				}
+			})
+		}
+		// 查看功能
+		function chaKanFn(kans){
+			kans.forEach(function(item,index){
+				item.onclick = function () {
+					window.location.href = "index03_6.html"
+				}
+			})
+		}
+		// 查询功能
+		var sele =document.querySelector("#sele");
+		var bianhaoInput =document.querySelector(".bianhaoInput")
+		var nameInput =document.querySelector(".nameInput")
+		sele.onclick = function () {
+			yeNow = 1
+			chaFn(nameInput,1,10)
+		}
+		// 查询
+		var pages; //总页数
+		function chaFn(temName,page,rows){
+			var xhr = new XMLHttpRequest();
+			xhr.open("get","http://joint.byesame.com/team?teamName="+temName.value+"&page="+page+"&rows="+rows);
+			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+			xhr.setRequestHeader('token', localStorage.token);
+			xhr.send();
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 	
+					if(json.code == 401){
+						document.querySelector(".mingZi").style.display = "none"
+						document.querySelector(".cloneItem").style.display = "none"
+						setTimeout(function(){
+							 alert("请登录")
+							 window.location.href  = "../logo.html"
+						},1000)
+					}else if(json.code == 200){
+						var json = JSON.parse(xhr.responseText);
+						console.log(json,"hhh")
+						document.querySelector(".login").style.display = "none"
+						document.querySelector(".zhuCe").style.display = "none"
+						document.querySelector("#name").innerText = "您好，"+localStorage.userName
+						pages = Math.ceil(json.data.count/10)  //页数
+						if(pages<4){
+							createPager(yeNow, pages, pages, pagesBox)
+						}else{
+							createPager(yeNow, pages, 4, pagesBox)
+						}
+						// 先清空列表
+						var cloneItem =document.querySelectorAll(".cloneItem")
+						for (var i = 1; i < cloneItem.length; i++) {
+							cloneItem[i].remove()
+						}
+						cloneItem[0].style.display = "none"
+						var cloneItem =document.querySelector(".cloneItem")
+						json.data.list.forEach(function(item,index){
+							var newItem = cloneItem.cloneNode(true);
+							newItem.style.display = ""
+							newItem.children[0].innerText = item.teamName
+							newItem.children[1].innerText = item.createdAt.substring(0,10)
+							newItem.children[6].children[0].className = "kan"
+							newItem.querySelector(".kan").setAttribute("data-id", item.teamId);
+							newItem.children[6].children[1].className = "bian"
+							newItem.querySelector(".bian").setAttribute("data-id", item.teamId);
+							newItem.children[6].children[2].className = "del"
+							newItem.querySelector(".del").setAttribute("data-id", item.teamId);
+							tableBox.appendChild(newItem)
+						})
+						dels = document.querySelectorAll(".del")  // 删除按钮
+						kans = document.querySelectorAll(".kan")   // 查看按钮
+						bians = document.querySelectorAll(".bian") // 编辑按钮
+						//绑定事件
+						del(dels) //删除
+						chaKanFn(kans) // 查看
+						bianJiFn(bians) //修改
+					}
+				}
+			}
+		}
+
+		// 修改功能
+		function bianJiFn(bianji){
+			bianji.forEach(function(item,index){
+				item.onclick = function () {
+					console.log(item.getAttribute("data-id"))
+					localStorage.hh_id = item.getAttribute("data-id")
+					window.location.href = "index03_8bj.html"
+				}
+			})
+		}
+		
+		
+		// 表格 
+		window.onload = function () {
+			chaFn(nameInput,1,10)
+		}
+
+		// 退出登录
+		var tuiChu = document.querySelector(".tuiChu");
+		tuiChu.onclick = function () {
+			localStorage.token = ""
+			window.location.href  = "../logo.html"
+		}
+		var creat = document.querySelector("#creat");
+		creat.onclick = function () {
+			window.location.href = "index03_7.html"
+		}
+	</script>
+</body>
+</html>

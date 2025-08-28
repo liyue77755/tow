@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="css/index.css">
+	<script type="text/javascript" src="js/index.js"></script>
+	
+	<link rel="stylesheet" href="fonts/font01/iconfont.css">
+	<link rel="stylesheet" href="fonts/font02/iconfont.css">
+</head>
+<body>
+	<div class="container">
+		<div class="header clearfix">
+			<div class="log"> 
+				<img src="img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="" class="active">首页</a>
+				<a href="view/index02.html">募捐活动</a>
+				<a href="view/index03_1.html">志愿者团队</a>
+				<a href="view/index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= 'logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe"  onclick="window.location.href= 'zc.html'">
+				用户注册
+			</div>
+			<div class="mingZi">
+				<span id="name"></span>|<span class="tuiChu">退出</span>
+			</div>
+		</div>
+	</div>
+	<!-- banner区域 -->
+	<div class="banner">
+		<div class="main clearfix">
+			<img src="img/banner01.png" alt="">
+			<img src="img/banner02.png" alt="">
+			<img src="img/banner03.png" alt="">
+			<img src="img/banner01.png" alt="">
+		</div>
+		<div class="container">
+			<div class="dian">
+				<a href="" class="active"></a>
+				<a href=""></a>
+				<a href=""></a>
+				<a href="" style="display: none"></a>
+			</div>
+			<div class="box">
+				<div class="box1">
+					<p>捐赠次数</p>
+					<h2>145,039,964<span>次</span></h2>
+				</div>
+				<div class="box2">
+					<p>捐赠总额</p>
+					<h2>1,560,543,742<span>次</span></h2>
+				</div>
+				<div class="box3">我要求助</div>
+			</div>
+		</div>
+		
+	</div>
+	
+	<!-- bottom -->
+	<div class="container">
+		<div class="bottom">
+			<div class="item" style="display: none">
+				<div class="top">
+					<h2>你好</h2>
+					<div class="gengduo" style="float: right;cursor: pointer">
+						<span style="margin-right: 4px">查看全部</span>
+						<span class="iconfont icon-chakangengduo"></span>
+					</div>
+				</div>
+				<div class="content clearfix">
+					<div class="content-box">
+						<div class="img">
+							<img src="img/index1Img/1.png" alt="">
+							<div class="bigBox">限时2016.12.24</div>
+						</div>
+						<div class="name">给天使带去希望</div>
+						<p class="jiJing">阳光志愿团体</p>
+						<div class="last">
+							<p id="p"><span class="ren">1546</span><span>人捐赠</span></p>
+							<p id="p"><span class="qian">200000</span>元目标金额</p>
+						</div>
+					</div>
+					<div class="content-box">
+						<div class="img">
+							<img src="img/index1Img/2.png" alt="">
+							<div class="bigBox">限时2016.12.24</div>
+						</div>
+						<div class="name">给天使带去希望</div>
+						<p class="jiJing">阳光志愿团体</p>
+						<div class="last">
+							<p id="p"><span class="ren">1546</span><span>人捐赠</span></p>
+							<p id="p"><span class="qian">200000</span>元目标金额</p>
+						</div>
+					</div>
+					<div class="content-box">
+						<div class="img">
+							<img src="img/index1Img/3.png" alt="">
+							<div class="bigBox">限时2016.12.24</div>
+						</div>
+						<div class="name">给天使带去希望</div>
+						<p class="jiJing">阳光志愿团体</p>
+						<div class="last">
+							<p id="p"><span class="ren">1546</span><span>人捐赠</span></p>
+							<p id="p"><span class="qian">200000</span>元目标金额</p>
+						</div>
+					</div>
+					<div class="content-box">
+						<div class="img">
+							<img src="img/index1Img/4.png" alt="">
+							<div class="bigBox">限时2016.12.24</div>
+						</div>
+						<div class="name">给天使带去希望</div>
+						<p class="jiJing">阳光志愿团体</p>
+						<div class="last">
+							<p id="p"><span class="ren">1546</span><span>人捐赠</span></p>
+							<p id="p"><span class="qian">200000</span>元目标金额</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- floor -->
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	 <script type="text/javascript">
+	 	var main = document.querySelector(".banner .main");
+	 	var box3 = document.querySelector(".box3");
+	 	var dian = document.querySelectorAll(".banner .dian a");
+	 	var bottom = document.querySelector(".bottom");
+	 	var itemBox = document.querySelector(".bottom .item");
+	 	var imgWidth = main.children[0].offsetWidth;
+	 	var indexNow = 0;
+	 	var timer1 = null;
+	 	setDian(indexNow)
+	 	window.onresize = function () {
+	 		imgWidth = main.children[0].offsetWidth;
+	 	}
+	 	dian.forEach(function(item, index) {
+	 		
+	 		console.log(imgWidth,"图片宽度")
+		    item.onmouseenter = function() {
+		        clearInterval(timer1);	
+		        indexNow = index;
+		        setDian(indexNow)
+		        animate(main, -indexNow * imgWidth);   
+		    };
+		});
+		function setDian(indexDian) {
+		   	dian.forEach(function(item, index) {
+		   		if(indexDian == index){
+		   			 item.className ="active"
+		   		}else if(indexDian == 3){
+		   			item.className =""
+		   			 dian[0].className = "active"
+		   		}else{
+		   			item.className =""
+		   		}
+		   	});
+		}
+	 	function changeLeft(){
+	 		indexNow++;
+	 		if (indexNow > main.children.length - 1) {
+     			 indexNow = 1;
+     			 main.style.left = '0px';
+   			 }
+   			 setDian(indexNow)
+	 		animate(main,-indexNow*imgWidth)
+	 	}
+	 	function animate(element,position){
+			clearInterval(element.timer)//清除上一次的动画队列
+			element.timer = setInterval(function(){
+					//初始位置
+					var current = element.offsetLeft;
+					//每次移动的速度 方向
+					var step = (position-current)/20;
+					step = step>0?Math.ceil(step):Math.floor(step); 
+					//只要起始位置 < 结束位置 就动
+					//当前位置和目标位置的差 小于每次移动的位置 直接到达目的地
+					if(Math.abs(current - position) > step){
+							element.style.left = current +step+"px"
+					}else{
+						element.style.left = position+"px"
+						clearInterval(element.timer)
+					}
+				},20)
+		}
+		
+		window.onload = function () {
+			if(localStorage.token){
+				document.querySelector(".login").style.display = "none"
+				document.querySelector(".zhuCe").style.display = "none"
+				document.querySelector("#name").innerText = "您好，"+localStorage.userName
+			}else{
+				document.querySelector(".mingZi").style.display = "none"
+			}
+			timer1 = setInterval(changeLeft,2000)
+		}
+		//渲染页面
+		for (var i = 0; i < data.length; i++) {
+			var newItem = itemBox.cloneNode(true)
+				newItem.style.display = ''; 
+				newItem.querySelector(".top h2").innerText = data[i].title
+				for (var j = 0; j < data[i].list.length; j++) {
+					newItem.querySelectorAll(".content-box img")[j].src = data[i].list[j].imgUrl // 图片
+					newItem.querySelectorAll(".content-box .bigBox")[j].innerText = data[i].list[j].time// 时间
+					newItem.querySelectorAll(".content-box .name")[j].innerText = data[i].list[j].name// 名字
+					newItem.querySelectorAll(".content-box .jiJing")[j].innerText = data[i].list[j].jiJing// 团体
+					newItem.querySelectorAll(".ren")[j].innerText = data[i].list[j].ren
+					if(data[i].list[j].type == 1){
+						newItem.children[1].children[j].children[3].children[1].children[0].innerText = data[i].list[j].qian
+						if(data[i].list[j].qian == ""){
+							newItem.children[1].children[j].children[3].children[1].innerText = ''
+						}
+					}else{
+						newItem.children[1].children[j].children[3].children[0].children[1].innerText = "人报名"
+						newItem.children[1].children[j].children[3].children[0].children[0].className = "ren"
+						newItem.children[1].children[j].children[3].children[1].innerText = ''
+					}
+					
+				}
+
+				 bottom.appendChild(newItem)
+		}
+		document.querySelectorAll(".gengduo").forEach(function(item,index){
+			item.onclick= function(){
+					window.location.href = "view/index02.html"
+			}
+		
+		})
+
+		//我要求助跳转
+		box3.onclick = function () {
+			window.location.href = "view/404.html"
+		}
+		var tuiChu =document.querySelector(".tuiChu")
+		tuiChu.onclick = function() {
+			localStorage.token = ""
+			window.location.href = "logo.html"
+		}
+	 </script>
+</body>
+</html>

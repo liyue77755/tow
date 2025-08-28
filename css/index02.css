@@ -1,0 +1,315 @@
+*{
+	margin:0;
+	padding: 0;
+}
+li{
+	list-style: none;
+}
+a{
+	text-decoration: none;
+}
+.clearfix::after{
+	content: "";
+	display: block;
+	clear: both;
+}
+.container{
+	width: 1170px;
+	margin: 0 auto;
+}
+.header{
+	width: 100%;
+	height: 80px;
+	line-height: 80px;
+	background-color: #f8f8f8;
+	box-shadow: 2px 0px 2px 1px rgba(0,0,0,.3);
+}
+.header .log{
+	float: left;
+	margin-top: 20px;
+	height: 50px;
+}
+.header .log img{
+	height: 50px;
+}
+.header .text{
+	float: left;
+	line-height: 80px;
+	margin-left: 135px;
+}
+.header .text a{
+	padding: 9px 15px;
+	font-size: 16px;
+	color: black;
+}
+.header .text a:hover{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .text .active{
+	background-color: #009948;
+	color: #fff;
+	border-radius: 8px;
+}
+.header .form{
+	float: left;
+	margin-left: 50px;
+	width: 200px;
+	height: 32px;
+	line-height: 32px;
+	padding-left: 21px;
+	border-radius: 27px;
+	border: 1px solid black;
+	position: relative;
+	margin-top: 24px;
+	/*padding-right: 32px;*/
+	background-color: #fff;
+}
+.header .form input{
+	position: absolute;
+	top: 0px;
+	height: 32px;
+	border: 0px;
+	outline: none;
+}
+.header .form span{
+	position: absolute;
+	right: 16px;
+	font-size: 21px;
+}
+.header .login,
+.header .zhuCe{
+	float: left;
+	width: 80px;
+	height: 32px;
+	line-height: 32px;
+	color: #009948;
+	border: 1px solid #009948;
+	border-radius: 22px;
+	margin-left: 15px;
+	margin-top: 24px;
+	font-size: 12px;
+	text-align: center;
+}
+.header .login{
+	margin-left: 54px;
+}
+.header .zhuCe{
+	float: right;
+}
+.header .login:hover,
+.header .zhuCe:hover{
+	background-color: #009948;
+	color: #fff;
+}
+/*----------------------floor---------------------------------------------*/
+.floor{
+	width: 100%;
+	height: 122px;
+	background-color: #f6f6f6;
+	text-align: center;
+	margin: 60px auto 0;
+	
+}
+.floor p{
+	width: 434px;
+	margin: 0px auto 0;
+	padding-top: 40px;
+	font-size: 12px;
+	color: #666;
+	line-height: 30px;
+}
+/*---------------------------中间内容--------------------------------------------*/
+.container .content-left{
+	float: left;
+	width: 862px;
+}
+.container .content-right{
+	margin-left: 30px;
+	float: left;
+	width: 278px;
+}
+.container .content-left .title{
+	color: #aaa;
+	font-size: 12px;
+	margin-top: 20px;
+}
+.container .content-left .huo{
+	margin-top: 30px; 
+	border-bottom: 3px dashed #f6f6f6;
+}
+.container .content-left .huo li{
+	margin-bottom: 20px;
+
+}
+.container .content-left .huo li span{
+	float: left;
+	padding-top: 10px;
+
+}
+.container .content-left .huo li .yuanSu{
+	float: left;
+	width: 773px;
+}
+.container .content-left .huo li a:first-child{
+	margin-left: 5px;
+	font-size: 13px;
+}
+.container .content-left .huo li a{
+	float: left;
+	height: 22px;
+	color: #009948;
+	margin-left: 5px;
+	margin-top: 10px;
+	padding: 3px 10px;
+	border-radius: 5px;
+	font-size: 13px;
+}
+.container .content-left .huo li .active{
+	background-color: #009948;
+	color: #fff;
+}
+
+.content-left .contentMain #list{
+	border-bottom: 3px dashed #f6f6f6;
+	margin-top: 30px;
+}
+.content-left .contentMain .header1 span:first-child{
+	color: red;
+}
+.content-left .contentMain .header1 span{
+	font-size: 12px;
+}
+.icon-iconshixinjiantou-11{
+	color: red;
+}
+.content-left .contentMain .header1 span:nth-child(3){
+	margin-left: 10px;
+}
+.content-left .contentMain .text>div{
+	float: left;
+}
+.content-left .contentMain .text .left{
+	width: 230px;
+	height: 250px;
+	/*background-color: skyblue;*/
+	text-align: center;
+}
+.content-left .contentMain .text .left img{
+	width: 230px;
+	height: 170px;
+}
+.content-left .contentMain .text .left .btn{
+	padding: 10px 40px;
+	background-color: #009948;
+	color: #fff;
+	width: 60px;
+	height: 20px;
+	font-size: 14px;
+	margin:15px auto;
+	border-radius: 5px;
+}
+.content-left .contentMain .text .right{     
+	width: 600px;
+	height: 250px;
+	/*background-color: skyblue;*/
+	margin-left: 20px;
+}
+.content-left .contentMain  .right h2{
+	font-size: 20px;
+}
+.content-left .contentMain  .right .type{
+	color: #009948;
+	
+} 
+.content-left .contentMain  .right p {
+	font-size: 14px;
+	margin-top: 5px;
+}
+.content-left .contentMain  .right .fundDescribe{
+	margin-top: 15px;
+} 
+.content-left .contentMain  .right .fundStartTime{
+	margin-top: 15px;
+}
+.co-orange{
+	color: #f39d85;
+	font-weight: bold;
+}
+.co-green{
+	color: #009948;
+	font-weight: bold;
+}
+.content-left .contentMain  .right .tag{
+	margin-top: 20px;
+}
+
+
+
+.pager{
+	text-align: center;
+	line-height: 30px;
+}
+.pager a{
+	text-decoration: none;
+	float: left;
+	padding: 0 10px;
+	height: 30px;
+	user-select: none;
+	border: 1px solid #aaa;
+}
+.pager a.active{
+	background-color: #009948;
+	border-color: #0099ff;
+	color: #fff;
+}
+.pager a.disabled{
+	cursor: not-allowed;
+	border-color: #ccc;
+	color: #ccc;
+}
+
+.content-right .top{
+	height: 45px;
+	line-height: 45px;
+	width: 100%;
+	border-bottom: 3px solid #f6f6f6;
+	margin-top: 20px;
+}
+.icon-aixin{
+	color: red;
+	margin-right: 10px;
+}
+.tuiJian h2{
+	font-size: 16px;
+}
+.tuiJian p{
+	font-size: 14px;
+	color: #aaa;
+	margin-top: 10px;
+}
+.tuiJian li{
+	margin-top: 20px;
+	border-bottom: 3px solid #f6f6f6;
+	padding-bottom: 20px;
+}
+.newItem{
+	position: relative;
+}
+.dingWei{
+	position: absolute;
+	top: 0px;
+	left: 0px;
+	width: 50px;
+	height: 50px;
+}
+.mingZi{
+	float: right;
+	font-size: 12px;
+	color: #333;
+}
+.mingZi span{
+	margin: 0 20px;
+	cursor: pointer;
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="css/zc.css">
+	<link rel="stylesheet" href="fonts/font01/iconfont.css">
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="" class="active">首页</a>
+				<a href="view/index02.html">募捐活动</a>
+				<a href="view/index03_1.html">志愿者团队</a>
+				<a href="view/index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= 'logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe"  onclick="window.location.href= 'zc.html'">
+				用户注册
+			</div>
+		</div>
+	</div>
+	<div class="img">
+		<div class="san clearfix">
+			<div class="zc1">
+				<img src="img/zc01.png" alt="" class="zc">
+				<p class="zi" style="color: #009948">验证手机号</p>
+			</div>
+			<div class="line">
+				<img src="img/line.png" alt="" class="xian">
+			</div>
+			<div class="zc2">
+				<img src="img/zc02_2.png" alt="" class="zc">
+				<p class="zi">设置用户名密码</p>
+			</div>
+			<div>
+				<img src="img/line.png" alt="" class="xian">
+			</div>
+			<div class="zc3">
+				<img src="img/zc03_2.png" alt="" class="zc">
+				<p class="zi">注册完成</p>
+			</div>
+			
+		</div>
+		<div class="yan phone">
+			<div class="form-group">
+				<label>手机号</label>
+				<input type="text" placeholder="请输入你的手机号" class="shouji">
+				<i id="phone">请输入正确的手机号</i>
+			</div>
+			<div class="form-group form-group1">
+				<label>短信验证码</label>
+				<input type="text" placeholder="数字验证码" class="yanzheng">
+				<span class="btnYan">获取验证码</span>
+				<i id="ma">有效验证码</i>
+			</div>
+			<p>
+				<input type="checkbox" class="duoXuan">
+				我同意
+				<span>《智慧平台注册协议》</span>
+			</p>
+			<div class="form-group" id="hh">
+				<label for=""></label>
+				<div class="btn">下一步</div>
+			</div>
+		</div>
+		<div class="password phone" style="display: none">
+			<div class="form-group">
+				<label>用户名</label>
+				<input type="text" placeholder="请输入你的用户名" class="userName">
+				<i id="username">请输入正确的用户名</i>
+			</div>
+			<div class="form-group">
+				<label>设置密码</label>
+				<input type="text" placeholder="请输入登录密码" class="passWord">
+			</div>
+			<div class="form-group">
+				<label>确认密码</label>
+				<input type="text" placeholder="请在此输出登录密码" class="passWord1">
+				<i id="passWord1">两次密码不一样</i>
+			</div>
+			<div class="form-group" id="hh">
+				<label for=""></label>
+				<div class="btn" id="zhuce">下一步</div>
+			</div>
+		</div>
+		<div class="ok phone" style="display: none">
+			<img src="img/zcok.png" alt="">
+			<div class="towBtu">
+				<div class="boxBtn">返回首页</div>
+				<div class="boxBtn boxBtn2">会员中心</div>
+			</div>
+		</div>
+	</div>
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	<script type="text/javascript">
+	var btnYan = document.querySelector(".btnYan");
+	var zc = document.querySelectorAll(".zc");
+	var xian = document.querySelectorAll(".xian");
+	var zi = document.querySelectorAll(".zi");
+	var zhuce = document.querySelector("#zhuce")
+	var timer = null;
+	var isCilck = true
+		btnYan.onclick = function(){
+			console.log(document.querySelector(".shouji").value)
+			var shou = document.querySelector(".shouji")
+			if(!shou.value == "" && isCilck == true && shoujiReg.test(shou.value)){
+				dao()
+			}else if(shou.value == "" ){
+				alert("请输入手机号")
+			}else if(shoujiReg.test(shou.value) == false){
+				alert("输入手机号有误")
+			}
+			else{
+				alert("请等待验证码")
+			}
+
+		}
+		// 倒计时
+		function  dao() {
+			isCilck =false
+			var num = 60
+			timer = setInterval(function(){
+				if(num == 0){
+					console.log("cnm")
+					clearInterval(timer)
+					btnYan.innerText = "重新获取";
+					isCilck =true
+				}else{
+					btnYan.innerText = --num;
+				}
+			},1000)
+		}
+		var phone = document.querySelectorAll(".phone");
+		console.log(phone,"盒子")
+		phone.forEach(function(item,index){
+			item.onclick = function (ev) {
+				if(ev.target.innerText == "下一步" && shouji.onblur() && ma.onblur() && index ==0 && duoXuan.checked){
+					item.style.display = "none"
+					phone[index+1].style.display = "block";
+					zc[index+1].src = "img/zc02_1.png"
+					xian[index].src = "img/line_1.png"
+
+				}else if(ev.target.innerText == "下一步" && userName.onblur() && passWord1.onkeyup() && index == 1){
+					zcFn(item);
+					// item.style.display = "none"
+					// phone[index+1].style.display = "block";
+					// zc[index+1].src = "img/zc03_1.png"
+					// xian[index].src = "img/line_1.png"
+				}
+				if(ev.target.innerText == "返回首页"){
+					window.location.href = "index.html"
+				}
+				zi[index].style.color = "#009948"
+			}
+		})
+		//注册接口
+		function zcFn(item) {
+			var xhr = new XMLHttpRequest();
+			xhr.open("post","http://joint.byesame.com/register");
+			xhr.setRequestHeader('Content-type','application/x-www-form-urlencoded')
+			xhr.send("userName="+userName.value+"&passWord="+passWord.value+"&name=李悦&role=1");
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					console.log(xhr.responseText)
+					var json = JSON.parse(xhr.responseText); 
+					console.log(json)
+					if(json.code == 200){
+						item.style.display = "none"
+						document.querySelectorAll(".phone")[2].style.display = "block";
+						zc[2].src = "img/zc03_1.png"
+						xian[1].src = "img/line_1.png"
+					}else{
+						alert("注册失败")
+					}
+				}
+			}
+			
+		}
+		// 失去焦点验证
+		var shouji = document.querySelector(".yan .shouji"); //手机号
+		var shoujiReg = /^1[3-9]\d{9}/
+		var ma = document.querySelector(".yan .yanzheng"); //验证码
+		var maReg = /\d{4}/
+		var userName = document.querySelector(".password .userName"); //用户名
+		var nameReg = /\w/
+		var passWord = document.querySelector(".password .passWord"); //密码
+		var passWord1 = document.querySelector(".password .passWord1"); //确认密码
+		var duoXuan = document.querySelector(".duoXuan"); //确认密码
+		console.log(duoXuan.checked)
+		shouji.onblur = function () {
+			 if(!shoujiReg.test(this.value)){
+			 	document.querySelector("#phone").style.display = "block"
+			 	return false
+			 }else{
+			 	document.querySelector("#phone").style.display = "none"
+			 	return true
+			 }
+		}
+		ma.onblur = function () {
+			console.log(this.value)
+			 if(!maReg.test(this.value)){
+			 	document.querySelector("#ma").style.display = "block"
+			 	return false
+			 }else{
+			 	document.querySelector("#ma").style.display = "none"
+			 	return true
+			 }
+		}
+		userName.onblur = function () {
+			 if(!nameReg.test(this.value)){
+			 	document.querySelector("#username").style.display = "block"
+			 	return false
+			 }else{
+			 	document.querySelector("#username").style.display = "none"
+			 	return true
+			 }
+		}
+		passWord1.onkeyup = function () {
+			 if(this.value != passWord.value){
+			 	document.querySelector("#passWord1").style.display = "block"
+			 	return false
+			 }else{
+			 	document.querySelector("#passWord1").style.display = "none"
+			 	return true
+			 }
+		}
+
+	</script>
+</body>
+</html>

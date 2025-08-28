@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+</head>
+<body>
+	<script type="text/javascript">
+		var xhr = new XMLHttpRequest();
+			xhr.open("post","http://wish.byesame.com/register");
+			xhr.setRequestHeader('Content-type','application/x-www-form-urlencoded')
+			xhr.send("userName=11112y&passWord=123456&name=李悦&role=1");
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					console.log(json,"json")
+				}
+			}
+
+
+		var xhr = new XMLHttpRequest();
+			xhr.open("post", "http://joint.byesame.com/register");
+			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+			xhr.send("userName=1111ly&passWord=123456&name=李悦&role=1");
+			xhr.onreadystatechange = function () {
+				if (xhr.readyState == 4) {
+					var json = JSON.parse(xhr.responseText);
+					console.log(json);
+				}
+			}
+
+		var xhr = new XMLHttpRequest();
+		xhr.open("post","http://joint.byesame.com/login");
+		xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+		xhr.send("userName=11112y&passWord=123456&name=李悦&role=1");
+		xhr.onreadystatechange = function () {
+			if(xhr.readyState == 4){
+				var json = JSON.parse(xhr.responseText); 
+				console.log(json)
+				
+				
+			}
+		}
+	</script>
+</body>
+</html>

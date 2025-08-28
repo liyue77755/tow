@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>万国经财乐汇考</title>
+	<script src="echarts.js"></script>
+	<style>
+		*{
+			margin: 0;
+			padding: 0;
+		}
+		body {
+			font-family: Arial, sans-serif;
+			background: linear-gradient(to right, #f5f7fa, #c3cfe2); 
+		}
+		.container{
+			position: relative;
+			width: 1170px;
+			height: 420px;
+			overflow: hidden;
+			margin: 0 auto;
+			perspective: 1800px; /* 增强3D效果 */
+		}
+		.content-slide{
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 60%;
+			height: 80%;                    
+			transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+			background-color: #fff;
+			box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+			text-align: center;
+			/*padding: 20px;*/
+		}
+		.content-btn{
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			background-color: #5470C6;
+			color: white;
+			border:none;
+			padding: 10px 20px;
+			cursor: pointer;
+			z-index: 100;
+			border-radius: 5px;
+			font-size: 18px;
+		}
+		
+		.prev{
+			left: 239px;
+		}
+		.next{
+			right: 239px;
+		}
+		.content-slide img{
+			width: 700px;	
+			height: 420px;
+		}
+		.slide-title {
+			color: #5470C6;
+			font-size: 1.8em;
+			margin: 20px 0;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- 第1张 -->
+		<div class="content-slide" data-index="0">
+			
+			<img src="../img/index3Img/banner05.png" alt="">
+		</div>
+
+		<!-- 第2张 -->
+		<div class="content-slide" data-index="1">
+			
+			<img src="../img/index3Img/banner01.png" alt="">
+		</div>
+
+		<!-- 第3张 -->
+		<div class="content-slide" data-index="2">
+			<img src="../img/index3Img/banner02.png" alt="">
+		</div>
+
+		<!-- 第4张 -->
+		<div class="content-slide" data-index="3">
+			<img src="../img/index3Img/banner03.png" alt="">
+		</div>
+
+		<!-- 第5张 -->
+		<div class="content-slide" data-index="4">
+			<img src="../img/index3Img/banner04.png" alt="">
+		</div>
+
+		<button class="content-btn prev"><</button>
+		<button class="content-btn next">></button>
+	</div>
+	
+	<script type="text/javascript">
+		var slides = document.querySelectorAll(".content-slide");
+		var prevBtn = document.querySelector(".prev");
+		var nextBtn = document.querySelector(".next");
+		var totalSlides = slides.length; // 5张图片
+		var currentIndex = 1; // 默认显示第2张（索引1）
+
+		// 更新轮播图位置和样式
+		function updateSlides() {
+			slides.forEach(function(slide, index) {
+				// 计算当前slide与活跃slide的相对位置
+				let diff = (index - currentIndex + totalSlides) % totalSlides;
+				
+				// 右侧位置计算（正方向）
+				if (diff === 0) {
+					// 当前活跃的轮播图（中间最前方）
+					slide.style.opacity = "1";
+					slide.style.transform = "translateY(-50%) scale(1) translateZ(0)";
+					slide.style.zIndex = 10;
+					slide.style.left = "20%";
+				} 
+				// 右侧第一张（diff=1）
+				else if (diff === 1) {
+					slide.style.opacity = "0.8";
+					slide.style.transform = "translateY(-50%) scale(0.9) translateZ(-100px)";
+					slide.style.zIndex = 9;
+					slide.style.left = "35%";
+				}
+				// 右侧第二张（diff=2）
+				else if (diff === 2) {
+					slide.style.opacity = "0.6";
+					slide.style.transform = "translateY(-50%) scale(0.8) translateZ(-200px)";
+					slide.style.zIndex = 8;
+					slide.style.left = "50%";
+				}
+				// 左侧第一张（diff=4 相当于 -1）
+				else if (diff === 4) {
+					slide.style.opacity = "0.8";
+					slide.style.transform = "translateY(-50%) scale(0.9) translateZ(-100px)";
+					slide.style.zIndex = 9;
+					slide.style.left = "5%";
+				}
+				// 左侧第二张（diff=3 相当于 -2）
+				else if (diff === 3) {
+					slide.style.opacity = "0.6";
+					slide.style.transform = "translateY(-50%) scale(0.8) translateZ(-200px)";
+					slide.style.zIndex = 8;
+					slide.style.left = "-10%";
+				}
+			});
+		}
+
+		// 上一张
+		prevBtn.addEventListener("click", function() {
+			currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+			updateSlides();
+		});
+
+		// 下一张
+		nextBtn.addEventListener("click", function() {
+			currentIndex = (currentIndex + 1) % totalSlides;
+			updateSlides();
+		});
+
+		// 初始化显示（默认显示第2张）
+		updateSlides();
+	</script>
+</body>
+</html>

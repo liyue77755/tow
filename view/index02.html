@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="../css/index02.css">
+	<link rel="stylesheet" href="../fonts/font01/iconfont.css">
+	<link rel="stylesheet" href="../fonts/font03/iconfont.css">
+	<link rel="stylesheet" href="../fonts/font04/iconfont.css">
+	<link rel="stylesheet" href="../fonts/font05/iconfont.css">
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="../img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="../index.html" >首页</a>
+				<a href="" class="active">募捐活动</a>
+				<a href="index03_1.html">志愿者团队</a>
+				<a href="index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active">
+				用户登录
+			</div>
+			<div class="zhuCe">
+				用户注册
+			</div>
+			<div class="mingZi">
+				<span id="name"></span>|<span class="tuiChu">退出</span>
+			</div>
+		</div>
+	</div>
+	<div class="container clearfix">
+		 <div class="content-left">
+		 	<div class="title">
+		 		<span class="iconfont icon-shouye"></span>
+		 		<span>首页 ></span>
+		 		<span>募捐活动</span>
+		 	</div>
+		 	<ul class="huo">
+		 		<li class="clearfix">
+		 			<span>捐赠类型：</span>
+		 			<div class="yuanSu clearfix">
+		 				<a href="" class="active">全部</a>
+		 				<a href="">助困</a>
+		 				<a href="">助医</a>
+		 				<a href="">助行</a>
+		 				<a href="">助学</a>
+		 				<a href="">助居</a>
+		 				<a href="">助业</a>
+		 				<a href="">启明</a>
+		 				<a href="">助法</a>
+		 				<a href="">助听</a>
+		 				<a href="">助宣</a>
+		 				<a href="">集善</a>
+		 				<a href="">惠残</a>
+		 				<a href="">康复</a>
+		 				<a href="">无障碍</a>
+		 			</div>
+		 		</li>
+		 		<li class="clearfix">
+		 			<span>项目类型：</span>
+		 			<div class="yuanSu">
+		 				<a href="" class="active">全部</a>
+		 				<a href="">志愿者团队</a>
+		 				<a href="">残联官方</a>
+		 			</div>
+		 		</li>
+		 		<li class="clearfix">
+		 			<span>活动性质：</span>
+		 			<div class="yuanSu">
+		 				<a href="" class="active">全部</a>
+		 				<a href="">募捐活动</a>
+		 				<a href="">普通活动</a>
+		 			</div>
+		 		</li>
+		 		<li class="clearfix">
+		 			<span>活动形式：</span>
+		 			<div class="yuanSu">
+		 				<a href="" class="active">全部</a>
+		 				<a href="">线上活动</a>
+		 				<a href="">线下活动</a>
+		 			</div>
+		 		</li>
+		 	</ul>
+		 	<div class="contentMain">
+		 		<div class="header1">
+		 			<span>发起时间</span>
+		 			<span class="iconfont icon-iconshixinjiantou-11"></span>
+		 			<span>结束时间</span>
+		 			<span class="iconfont icon-arrow-top"></span>
+		 		</div>
+		 		<ul id="lists">
+		 			<li id="list" style="display: none">
+		 				<div class="text clearfix">
+		 					<div class="left">
+		 						<img src="../img/index1Img/1.png" alt="">
+		 						<div class="btn">我要捐款</div>
+		 						<div class="dingWei">
+		 							<img src="../img/x_01.png" alt="" id="dingWei_img" style="width: 60px;height: 60px;">
+		 						</div>
+		 					</div>
+		 					<div class="right">
+		 						<h2><span class="type">【助学】</span><span class="funTitle">银铃关怀计划</span></h2>
+		 						<p class="fundDescribe">
+		 							<span>你好哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈吼吼吼吼吼吼吼吼吼吼吼吼吼吼吼吼</span>
+		 							<span class="co-green xiangQing">查看详情>></span>
+		 						</p>
+		 						<p class="fundStartTime">项目时间:8890p90</p>
+		 						<p class="fundPlace">活动地点:ghjgjkhk </p>
+		 						<p>
+		 							<span>筹款目标:</span>
+		 							<span class="co-orange">2222</span>
+		 							<span>元</span>
+		 						</p>
+		 						<p>
+		 							<span>参捐人数:</span>
+		 							<span class="co-green cnm">222</span>
+		 							<span>人</span>
+		 						</p>
+		 						<p class="tag">活动标签：【残联官方】【募捐活动】【线上活动】</p>
+		 					</div>
+		 				</div>
+		 			</li>
+		 		</ul>
+		 		<!-- 页码 -->
+		 		<div class="pagesBox" style="margin-top: 20px;">
+		 		</div>
+		 	</div>
+		 </div>
+		 <div class="content-right">
+		 	<div class="top">
+		 		<span class="iconfont icon-aixin"></span>
+		 		<span>推荐项目</span>
+		 	</div>
+		 	<ul class="tuiJian">
+		 		<li>
+		 			<h2 >【助医】助天使宝贝挺过排卵期</h2>
+		 			<p>李奥家住海口，原本幸福和谐的一家，爸爸李朋、妈妈张雪秦常年在外打工...</p>
+		 			<p>参捐人数：<span class="co-green">1426</span> 人</p>
+		 		</li>
+		 		<li>
+		 			<h2 >【助医】圆4岁女童的“上学梦”</h2>
+		 			<p>我叫刘艳，原本有个幸福的小家庭。但是天有不测，今年5月份，4岁的女儿被...</p>
+		 			<p>参捐人数：<span class="co-green">452</span> 人</p>
+		 		</li>
+		 		<li>
+		 			<h2 >【助学】帮助残障留守儿童</h2>
+		 			<p>“妈妈，你什么时候回来呀？”雨彤的小手紧紧抓住电话，电话的另一端是远在...</p>
+		 			<p>参捐人数：<span class="co-green">648</span> 人</p>
+		 		</li>
+		 		<li style="border-bottom: 0px;">
+		 			<h2 >【康复】失智老人的艺术治疗</h2>
+		 			<p>在中国，有超过1000万人患病老年痴呆，平均每4秒钟就有一个人患病痴呆...</p>
+		 			<p>参捐人数：<span class="co-green">884</span> 人</p>
+		 		</li>
+		 	</ul>
+		 </div>
+	</div>
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省9大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	<script type="text/javascript">
+		var list = document.querySelector("#list")
+		var lists = document.querySelector("#lists")
+		//获取募捐活动列表
+		var pagesNumber; //总页码
+		var pagesItem = 10; //一页10条数据
+		var pages;
+		function getList(page,rows) {
+			if(document.querySelectorAll(".newItem")){
+				document.querySelectorAll(".newItem").forEach(function(item,index){
+					item.remove();
+				})
+			}
+			var xhr = new XMLHttpRequest();
+			xhr.open("get","http://joint.byesame.com/activity?page="+page+"&rows="+rows+"");
+			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+			xhr.setRequestHeader('token', localStorage.token);
+			xhr.send();
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					console.log(json)
+					if(json.code == 200){
+						//获取列表后克隆
+						json.data.list.forEach(function(item,index){
+						console.log(item)
+						var newItem = list.cloneNode(true)
+						newItem.style.display = ""
+						newItem.classList.add("newItem");
+
+						newItem.querySelector("img").src = item.fundImgsrc
+						newItem.querySelector(".type").innerText = "【"+item.fundType+"】"
+						newItem.querySelector(".funTitle").innerText = item.fundTitle
+						newItem.querySelector(".fundDescribe span").innerText =item.fundDescribe
+						newItem.querySelector(".fundStartTime").innerText = "项目时间:" +item.fundStartTime
+						newItem.querySelector(".fundPlace").innerText = "项目地点:" +item.fundPlace
+						newItem.querySelector(".co-orange").innerText = item.fundArget
+						newItem.querySelector(".cnm").innerText = item.fundPeople
+						newItem.querySelector(".btn").onclick = function(){
+							console.log(this,"hh")
+							if(this.innerText == "已结束"){
+								alert("活动已经结束")
+							}else if(this.innerText == "我要捐款" || this.innerText == "我要报名"){
+								window.location.href = "index02_xq.html"
+							}
+						}
+						if(item.fundStatus  == 3){
+							newItem.querySelector(".left .btn").innerText = "已结束"
+							newItem.querySelector(".left .btn").style.backgroundColor = "#bbbbbb"
+							newItem.querySelector(".dingWei img").src = "../img/end.png"
+
+						}else if(item.fundStatus == 2){
+							newItem.querySelector(".left .btn").innerText = "我要报名"
+							newItem.querySelector(".left .btn").style.backgroundColor = "#ec633b"
+							newItem.querySelector(".dingWei img").src = "../img/x_02.png"
+						}
+						lists.appendChild(newItem)
+						var nowxiangQing = document.querySelectorAll(".newItem .xiangQing")[index]
+						nowxiangQing.setAttribute("data-id",item.activityId)
+						
+						
+					
+						// fundStatus 1 进行中 - 我要捐款
+						// fundStatus 2 进行中 - 我要报名
+						// fundStatus 3 已结束
+						})
+						//给查看详情添加点击事件
+						document.querySelectorAll(".xiangQing").forEach(function(item,index){
+							item.onclick = function () {
+								console.log(item)
+								localStorage.id = item.getAttribute("data-id");
+								window.location.href = "index02_xq.html"
+							}
+						})
+					}else{
+						alert("请登录")
+						window.location.href = "../logo.html"
+					}
+					
+				}
+			}
+		}
+		
+		getList(1,10);
+
+		// 分页组件
+		var pagesBox = document.querySelector(".pagesBox")
+		var xhr = new XMLHttpRequest();
+		xhr.open("get","http://joint.byesame.com/activity?page="+1+"&rows="+10+"");
+		xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+		xhr.setRequestHeader('token', localStorage.token);
+		xhr.send();
+		xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					pagesNumber = json.data.count
+					console.log(json)
+					pages = Math.ceil(pagesNumber/pagesItem)
+					if(pages<4){
+						createPager(1, pages, pages, pagesBox)
+					}else{
+						createPager(1, pages, 4, pagesBox)
+					}
+				}
+		}
+		
+		function createPager(page, pageNmuber, mostNumber, container) {
+			container.innerHTML = "";
+			// 1.创建pager容器 并挂载pager样式
+			var divPager = document.createElement("div");
+			divPager.className = "pager";
+			function createAnchor(className, text, newPage) {
+				var a = document.createElement("a");
+				a.className = className;
+				a.innerText = text;
+				divPager.appendChild(a);
+				// 点击的时候 正常情况下都应该更新 有不正常的时候点击不会更新
+				a.onclick = function () {
+					// 分析：所谓的跳转 重新调用 createPager ，但是有几种非正常情况
+					if (newPage < 1 || newPage > pageNmuber || newPage == page){
+						return;
+					}
+					// console.log(newPage,"当前页码")
+					createPager(newPage, pageNmuber, mostNumber, container)
+					getList(newPage,10)
+				}
+			}
+			// 2.开始创建元素
+			// 创建首页和上一页
+			createAnchor("", "<<", page - 1);
+			var min = Math.floor(page - mostNumber / 2)
+			if (min < 1) {
+				min = 1
+			}
+			// 当我们知道最小值 就永远知道最大值
+			var max = min + mostNumber - 1;
+			if (max > pageNmuber) {
+				max = pageNmuber
+				min = max - mostNumber + 1
+			}
+
+			// 接下来我们只需要循环生成分页
+			for (var i = min; i <= max; i++) {
+				if (i == page) {
+					createAnchor("active", i, i);
+				} else {
+					createAnchor("", i, i);
+				}
+			}
+			console.log()
+			if(page>pageNmuber-2){
+				createAnchor("", ">>", page + 1);
+			}else{
+				createAnchor("disabled", "...");
+				createAnchor("", pageNmuber, pageNmuber);
+				createAnchor("", ">>", page + 1);
+			}	
+			container.appendChild(divPager)
+		}
+		
+		window.onload = function () {
+			if(localStorage.token){
+				document.querySelector(".login").style.display = "none"
+				document.querySelector(".zhuCe").style.display = "none"
+				document.querySelector("#name").innerText = "您好，"+localStorage.userName
+			}else{
+				document.querySelector(".mingZi").style.display = "none"
+			}
+		}
+		var tuiChu = document.querySelector(".tuiChu");
+		tuiChu.onclick = function () {
+			console.log("退出")
+			localStorage.token = ""
+			window.location.href = "../logo.html"
+		}
+	</script>
+</body>
+</html>

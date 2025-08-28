@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Document</title>
+	<link rel="stylesheet" href="../css/index03_8bj.css">
+	<link rel="stylesheet" href="../fonts/font01/iconfont.css">
+	<link rel="stylesheet" href="../fonts/font03/iconfont.css">  
+</head>
+<body>
+	
+	<div class="header clearfix">
+		<div class="container">
+			<div class="log"> 
+				<img src="../img/log1.png" alt="">
+			</div>
+			<div class="text">
+				<a href="../index.html" >首页</a>
+				<a href="../view/index02.html">募捐活动</a>
+				<a href="" class="active">志愿者团队</a>
+				<a href="../view/index04.html">联系我们</a>
+			</div>
+			<div class="form">
+				<input type="text" placeholder="搜索助残活动">
+				<span class="iconfont icon-sousuo"></span>
+			</div>
+			<div class="login active" onclick="window.location.href= '../logo.html'">
+				用户登录
+			</div>
+			<div class="zhuCe"  onclick="window.location.href= '../zc.html'">
+				用户注册
+			</div>
+			<div class="mingZi" >
+				<span id="name"></span>|<span class="tuiChu">退出</span>
+			</div>
+		</div>
+	</div>
+	<div class="container">
+		<div class="content clearfix">
+			<div class="left">
+				<h2>志愿者团队</h2>
+				<ul class="list">
+					<li onclick="window.location.href='index03_1.html'">志愿者团队主页</li>
+					<li  onclick="window.location.href='index03_2.html'">加入的志愿者团队</li>
+					<li class="active">我的志愿者团队</li>
+					<li onclick="window.location.href='index03_4.html'">活动管理</li>
+				</ul>
+			</div>
+			<div class="right">
+				<div class="title">
+		 			<span class="iconfont icon-shouye"></span>
+		 			<span>首页 ></span>
+		 			<span>志愿者团队 ></span>
+		 			<span onclick="window.location.href='index03_5.html'" style="cursor: pointer;">我的志愿者团队 ></span>
+		 			<span>编辑团队</span>
+		 		</div>
+				<div class="bottom">
+					<div class="bo-top clearfix">
+						<div class="form-group">
+							<h2>编辑团队</h2>
+						</div>
+						<div class="form-group clearfix tagBox">
+							<label style="float: left;">团队标志：</label>
+							<span class="tag">
+								<input type="file" id="fileInput" />
+								<!-- <div class="xiao"></div>	 -->
+							</span>
+							<div class="okImg" style="display: none">
+								<img src="" alt="">
+							</div>
+						</div>
+						<div class="form-group">
+							<label>团队名称：</label>
+							<input type="text" class="temName">
+						</div>
+						<div class="form-group">
+							<label >创建人姓名：</label>
+							<span class="creatName"></span>
+						</div>
+						<div class="form-group">
+							<label>练习电话：</label>
+							<span class="phone"></span>
+						</div>
+						<div class="form-group">
+							<label>官方邮箱：</label>
+							<input type="text" class="temEmail">
+						</div>
+						<div class="form-group clearfix bigBox">
+							<label style="float: left;">团队图片：</label>
+							<div class="timImg tuanduiImg">
+								<input type="file" id="fileInput2" />
+							</div>
+						</div>
+						<div class="form-group">
+							<label>团队描述：</label>
+							<textarea name="" id="" cols="100" rows="10" class="temMiao"></textarea>
+						</div>
+						<div class="btn">
+							<div class="btn1">提交</div>
+							<div class="btn2">重置</div>
+						</div>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+	</div>
+	<div class="zheZhao" style="display: none">
+		<div class="ok">
+			<h2>修改成功</h2>
+			<p>您的团队资料已成功提交至残联公益平台 平台将对您提交的资料进行审核，请耐心等待！</p>
+			<div class="bot_btns">
+				<div class="left" id="hui">查看状态</div>
+				<div class="right" id="jixu">继续编辑</div>
+			</div>
+		</div>
+	</div>
+	<div class="floor">
+		<p>主办单位：海南省残疾人联合会 地址：海南省海口市海府路24号海汽大厦7-8-9楼 Copyright © 2016 海南残联智</p>
+	</div>
+	<script type="text/javascript">
+		// 展示姓名 和 手机号
+		var creatName = document.querySelector(".creatName")
+		var phone = document.querySelector(".phone")
+		creatName.innerText = localStorage.userName
+		if(localStorage.phone){
+			phone.innerText = localStorage.phone
+		}else{
+			phone.innerText = "无"
+		}
+		window.onload = function () {
+			console.log(localStorage.hh_id,"hh")
+				if(localStorage.token){
+					document.querySelector(".login").style.display = "none"
+					document.querySelector(".zhuCe").style.display = "none"
+					document.querySelector("#name").innerText = "您好，"+localStorage.userName
+
+				}else{
+					document.querySelector(".mingZi").style.display = "none"
+				}
+			}
+	
+		// 退出登录
+		var tuiChu = document.querySelector(".tuiChu");
+		tuiChu.onclick = function () {
+			localStorage.token = ""
+			window.location.href  = "../logo.html"
+		}
+		// 提交按钮
+		var btn1 = document.querySelector(".btn1")
+		btn1.onclick = function () {
+			var temName = document.querySelector(".temName")  //团队名称
+			var temEmail = document.querySelector(".temEmail")  //团队邮箱
+			var temMiao = document.querySelector(".temMiao")  //团队描述
+			if(logoImg == "" ||temName.value == "" || temEmail.value == "" || temMiao == "" || imgArr.length==0){
+				alert("表单不能有空值")
+			}else{
+				add()
+			}
+			
+		}
+		// 重置按钮 
+		var btn2 = document.querySelector(".btn2")
+		var input = document.querySelectorAll("input")
+		var textarea = document.querySelector("textarea")
+		btn2.onclick = function () {
+			textarea.value = ""
+			input.forEach(function(item,index){
+				item.value = ""
+			})
+			var okImg = document.querySelectorAll(".okImg")
+			okImg.forEach(function(item,index){
+				item.remove()
+			})
+			imgArr = [];
+			tag.style.display = ""
+		}
+
+		// 添加方法
+		var str = ""
+		var xhr = new XMLHttpRequest();
+		xhr.open("get","http://joint.byesame.com/team/"+localStorage.hh_id);
+		xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+		xhr.setRequestHeader('token', localStorage.token);
+		xhr.send();
+		xhr.onreadystatechange = function () {
+		if(xhr.readyState == 4){
+			var json = JSON.parse(xhr.responseText); 
+			console.log(json,"成功过")
+			document.querySelector(".temName").value = json.data.teamName
+			document.querySelector(".temEmail").value = json.data.teamEmail 
+			document.querySelector(".temMiao").value = json.data.teamDescription 
+
+			// 团队标签
+			logoImg =  json.data.teamLogo
+			var imgTag = document.createElement("img")
+			imgTag.style.width = "80px"
+			imgTag.style.height = "80px"
+			imgTag.src = json.data.teamLogo 
+			document.querySelector(".tag").insertBefore(imgTag,document.querySelector("#fileInput"))
+
+
+			// str = json.data.teamImgSrc
+			var arr = json.data.teamImgSrc.split(",")
+			console.log(arr)
+			for (var i = 0; i < arr.length; i++) {
+				if(arr[i] == ""){
+					arr.splice(i,1)
+				}else{
+					var ay = document.createElement("div");
+					ay.innerText = "X"
+					ay.className = "samllBox"
+					ay.setAttribute("index",i)
+					imgArr.push(arr[i])
+	
+					var newDiv = document.createElement("div");
+					newDiv.className = "divTag"
+					var newImg = document.createElement("img");
+					newImg.src = arr[i];
+					newImg.style.width = "80px"
+					newImg.style.height = "80px"
+					newDiv.appendChild(newImg)
+					newDiv.appendChild(ay)
+					document.querySelector(".bigBox").insertBefore(newDiv,document.querySelector(".tuanduiImg"))
+				}
+				
+			}
+			cha()
+
+		}
+	}
+		var zheZhao = document.querySelector(".zheZhao")
+		function add(){
+			console.log(imgArr,"做种")
+			// str = ""
+			var temName = document.querySelector(".temName")  //团队名称
+			var temEmail = document.querySelector(".temEmail")  //团队邮箱
+			var temMiao = document.querySelector(".temMiao")  //团队描述
+			// 讲存放图片的数组 变成字符串
+			imgArr.forEach(function(item,index){
+				if(item == ""){
+					imgArr.splice(index,1)
+				}else{
+					console.log(item,"iiiiiiiiiiiiii")
+					item+=","
+					str+=item
+				}
+				
+			})
+			console.log(str)
+			var xhr = new XMLHttpRequest();
+			xhr.open("put","http://joint.byesame.com/team");
+			xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+			xhr.setRequestHeader('token', localStorage.token);
+			// 准备要发送的参数
+			var params = 'teamLogo='+logoImg+'&teamName='+temName.value+'&teamEmail='+temEmail.value+'&teamImgSrc='+str+'&teamDescription='+temMiao.value+'&teamId='+localStorage.hh_id;
+			console.log(params,"参数")
+			xhr.send(params);
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					console.log(json)
+					if(json.code == 200){
+						zheZhao.style.display = ""
+					}
+					
+				}
+			}
+		}
+		
+		// 上传团队标志图片
+		var logoImg = "";
+		var fileInput = document.querySelector("#fileInput");
+		var tag = document.querySelector(".tag");
+		var timImg = document.querySelector(".timImg");
+		var okImg = document.querySelector(".okImg");
+		
+		var img = document.querySelector(".okImg img");
+		var tagBox =document.querySelector(".tagBox")
+		fileInput.onchange = function () {
+			console.log(this.files[0])
+			if(this.files[0].size > 50*1024*1024){
+				return alert("图片不能大于50kb")
+			}
+			var xhr = new XMLHttpRequest();
+			xhr.open("post","http://joint.byesame.com/upload");
+			var fd = new FormData();
+			fd.append('file',this.files[0])
+			xhr.send(fd);
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var newBox = document.createElement("div")
+					newBox.className = "okImg"
+					var newImg = document.createElement("img")
+					var json = JSON.parse(xhr.responseText); 
+					newImg.src = json.data.path.replace("localhost:3002","joint.byesame.com")
+					newBox.appendChild(newImg)
+					tagBox.insertBefore(newBox,tag)
+					tag.style.display = "none"
+					logoImg = newImg.src
+				}
+			}
+		}
+
+
+		// 上传团队图片
+		var fileInput2 = document.querySelector("#fileInput2");
+		var bigBox = document.querySelector(".bigBox");
+		var b_timImg = document.querySelector(".bigBox .timImg");
+		var imgArr =[]//团队图片存放
+		fileInput2.onchange = function () {
+			console.log(this.files[0])
+			if(this.files[0].size > 50*1024*1024){
+				return alert("图片不能大于50kb")
+			}
+			var xhr = new XMLHttpRequest();
+			xhr.open("post","http://joint.byesame.com/upload");
+			var fd = new FormData();
+			fd.append('file',this.files[0])
+			xhr.send(fd);
+			xhr.onreadystatechange = function () {
+				if(xhr.readyState == 4){
+					var json = JSON.parse(xhr.responseText); 
+					// console.log(json)
+					var newBox = document.createElement("div")
+					var samllBox = document.createElement("div")
+					samllBox.innerText = "X"
+					samllBox.className = "samllBox"
+					var newImg = document.createElement("img")
+					newImg.src = json.data.path.replace("localhost:3002","joint.byesame.com")
+					imgArr.push(newImg.src)
+					newBox.className = "okImg"
+					newBox.appendChild(samllBox)
+					newBox.appendChild(newImg)
+					bigBox.insertBefore(newBox,b_timImg)
+					
+				}
+				cha()
+			}
+
+			
+		}
+		// 叉掉图片
+		function cha(){
+			var samllBox = document.querySelectorAll(".samllBox")
+			console.log(samllBox)
+			bian(samllBox)
+		}
+		function bian(el){
+				el.forEach(function(item,index){
+				item.onclick = function () {
+					console.log(index,"删哪")
+					// 点哪删哪
+					console.log(imgArr,"前")
+					imgArr.splice(index,1);
+					this.parentNode.remove()
+					console.log(imgArr,"删")
+					 samllBox = document.querySelectorAll(".samllBox")
+					 bian(samllBox)
+				}
+			})
+		}
+
+		// 查看状态
+		var hui = document.querySelector("#hui");  //查看状态
+		hui.onclick = function () {
+			zheZhao.style.display = "none";
+			btn2.onclick(); // 重置按钮
+			window.location.href = "index03_5.html"
+		}
+		// 继续编辑
+		var jixu = document.querySelector("#jixu");//继续编辑
+		jixu.onclick = function () {
+			zheZhao.style.display = "none";
+			btn2.onclick(); // 重置按钮
+		}
+
+		var tuiChu = document.querySelector(".tuiChu");
+		tuiChu.onclick = function () {
+			console.log("退出")
+			localStorage.token = ""
+			window.location.href = "../logo.html"
+		}
+
+
+		//回显数据
+	</script>
+</body>
+</html>
